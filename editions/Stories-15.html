@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>等消息的人 · 分镜手册</title>
+<style>
+:root{--paper:#fcfbf7;--ink:#1f2a30;--dim:#646863;--hair:#dfded6;--wash:#f2f0e9;--accent:#29538a;--halo:#e8eff7;--heads:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong","SimSun",serif;--body:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif;--mono:Consolas,Monaco,monospace;--sticky:96px;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body[data-cat="考研"]{--accent:#176356;--halo:#e2f1e9}
+body[data-cat="保研"]{--accent:#99442b;--halo:#f9e9df}
+svg{vertical-align:middle;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;flex:none}
+a,button,select,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,select,input,a{cursor:pointer}
+button{background:none;border:0;margin:0;padding:0}
+button:disabled,button:disabled:hover{cursor:default;opacity:.38;background:transparent}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+a{text-decoration:none}
+::selection{background:#ffdf8b;color:#212729}
+p,h1,h2,h3,figure,dl,dt,dd{margin:0}
+h1,h2,h3{line-height:1.35}
+.shell{max-width:1520px;margin:auto;padding-inline:clamp(20px,4vw,72px)}
+.flex{display:flex;align-items:center}
+.space{justify-content:space-between}
+.mono{font-family:var(--mono);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.small{font-size:13px;color:var(--dim)}
+.top{padding-block:20px;border-bottom:1px solid var(--hair)}
+.brand{gap:14px}
+.sign{width:42px;height:42px;color:var(--paper);background:var(--accent);display:grid;place-items:center;border-radius:50%}
+.sign svg{width:24px;height:24px;stroke-width:1.45}
+.brand b{font:800 25px/1.2 var(--heads);letter-spacing:.07em}
+.brand span{padding-left:14px;border-left:1px solid #c8c5bb;font-size:14px;color:var(--dim);letter-spacing:.1em}
+.print{gap:8px;padding:7px 12px;font-size:13px;border:1px solid var(--hair);border-radius:7px}
+.print:hover{background:var(--wash)}
+.right{gap:24px}
+.layout{display:grid;grid-template-columns:clamp(245px,21vw,310px) minmax(0,1fr);gap:clamp(30px,4vw,68px);align-items:start}
+aside{position:sticky;top:0;max-height:100vh;max-height:100dvh;overflow:auto;padding:24px 18px 24px 0;border-right:1px solid var(--hair);scrollbar-width:thin;scrollbar-color:#cbc9c2 transparent}
+.asidetitle{padding:0 9px 8px;font-size:13px;letter-spacing:.1em}
+.cat{margin:13px 0 5px;padding:5px 9px;border-bottom:1px solid var(--hair);color:var(--tone);font-size:14px;font-weight:700;letter-spacing:.08em}
+.cat:before{content:"";width:7px;height:7px;margin-right:8px;border-radius:50%;background:currentColor}
+.cat span{margin-left:auto;font:12px var(--mono);letter-spacing:0}
+nav a{font-size:14px;display:flex;gap:10px;align-items:baseline;line-height:1.5;padding:9px;border-radius:6px;overflow-wrap:anywhere;margin:1px 0}
+nav a .mono{font-size:12px;color:#71736c}
+nav a:hover{background:var(--wash)}
+nav a[aria-current=page],nav a[aria-current=page] .mono{background:var(--halo);color:var(--accent);font-weight:700}
+.core{min-width:0;padding:27px 0 48px}
+.pick{display:none}
+.hero{position:relative;padding:3px 0 0}
+.intro{padding-right:139px;min-height:133px}
+.eyebrow{color:var(--accent);font-weight:700;font-size:14px;gap:12px}
+.eyebrow .mono{font-size:13px;border-left:1px solid var(--hair);padding-left:12px;font-weight:400}
+.eyebrow .small{letter-spacing:.1em;font-weight:400}
+h1{font:800 clamp(33px,3.4vw,52px)/1.25 var(--heads);letter-spacing:.03em;margin:11px 0 10px;text-wrap:balance;overflow-wrap:anywhere}
+#theme{font-size:17px;line-height:1.75;color:#444a48;text-wrap:pretty;margin-bottom:12px}
+.stamp{position:absolute;top:2px;right:0;width:121px;height:121px;transform:rotate(7deg);color:var(--accent);display:grid;place-content:center;text-align:center;gap:2px}
+.stamp svg{position:absolute;width:100%;height:100%;inset:0;stroke-width:1.45}
+.stamp b{font:700 25px var(--mono);letter-spacing:-.05em}
+.stamp span{font-size:11px;letter-spacing:.14em;font-weight:700}
+.brief{display:grid;grid-template-columns:max-content 1fr;gap:7px 18px;align-items:baseline;padding:16px 20px;background:var(--wash);border-radius:9px;font-size:14px;margin:17px 0 19px;overflow-wrap:anywhere}
+.brief dt{color:var(--dim);white-space:nowrap;font-size:13px}
+.brief dd{min-width:0}
+.inline{display:inline-flex;gap:4px;align-items:center;padding:1px 5px;font-size:13px;border-radius:4px;color:var(--accent);margin-left:6px;vertical-align:middle}
+.inline svg{width:15px;height:15px}
+.inline:hover{background:var(--halo)}
+.dock{position:sticky;top:0;z-index:8;background:var(--paper);padding:10px 0 9px;box-shadow:0 1px 0 var(--hair)}
+.tabs{gap:2px;background:var(--wash);padding:4px;border-radius:9px}
+.tabs button,.btn{min-height:34px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:6px 14px;border-radius:6px;font-size:14px;white-space:nowrap}
+.tabs button{color:var(--dim);gap:0}
+.tabs button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #2221;color:var(--ink);font-weight:600}
+.controls{gap:12px;flex-wrap:wrap}
+.group{gap:10px}
+.btn{border:1px solid var(--hair);height:38px}
+.btn:hover{background:var(--wash)}
+.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.solid:hover{background:var(--accent);filter:brightness(1.1)}
+.solid svg{width:16px;height:16px;fill:currentColor}
+.time{gap:13px;margin-top:9px;color:var(--dim);font-size:13px}
+#elapsed{white-space:nowrap;min-width:14ch}
+#counter{white-space:nowrap;color:var(--accent);font-weight:700}
+#reset{display:grid;place-content:center;padding:4px;border-radius:4px}
+#reset:hover{background:var(--wash)}
+#reset svg{width:15px;height:15px}
+.range{position:relative;flex:auto;height:24px;display:flex;align-items:center}
+input[type=range]{appearance:none;-webkit-appearance:none;height:24px;width:100%;opacity:1;position:absolute;inset:0;margin:0;z-index:2;outline-offset:0;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:5px;background:transparent}
+input[type=range]::-moz-range-track{height:5px;background:transparent}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:13px;height:13px;background:var(--accent);border:1px solid var(--paper);border-radius:50%;margin-top:-4px}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;background:var(--accent);border:1px solid var(--paper);border-radius:50%}
+.track{height:5px;overflow:hidden;position:relative;width:100%;background:#dddcd4;border-radius:6px}
+#fill{height:100%;width:0;background:var(--accent)}
+.markers{position:absolute;inset:0}
+.markers i{position:absolute;width:2px;height:100%;background:var(--paper)}
+.colheads,.shot{display:grid;grid-template-columns:104px minmax(0,1.18fr) minmax(0,1fr) minmax(0,.65fr);gap:22px;padding:20px 17px;align-items:start}
+.colheads{font-size:13px;color:var(--dim);padding-block:12px 10px;border-bottom:1px solid var(--hair)}
+.shot{border-bottom:1px solid var(--hair);line-height:1.78;position:relative;overflow-wrap:anywhere;scroll-margin-top:var(--sticky)}
+.shot[data-hot="1"]{background:var(--halo);box-shadow:inset 3px 0 var(--accent)}
+.shot:hover:not([data-hot="1"]){background:#00000004}
+.tick{display:flex;flex-direction:column;align-items:flex-start;gap:5px;white-space:nowrap}
+.tick b{display:flex;gap:6px;align-items:center;font:600 16px var(--mono);color:var(--accent)}
+.tick svg{width:12px;height:12px;stroke-width:1.9}
+.tick:hover b{text-decoration:underline}
+.tick span{font:12.5px var(--mono);color:var(--dim)}
+.copytext{font-size:17px;line-height:1.8;white-space:pre-line}
+.scene{font-size:14px;line-height:1.85;color:#363f41}
+.sound{font-size:14px;line-height:1.85;color:#585e5b}
+.reading .colheads,.reading .scene,.reading .sound{display:none}
+.reading .shot{grid-template-columns:102px minmax(0,1fr);padding:15px 24px;border-bottom:0;max-width:840px;margin:auto}
+.reading .copytext{font:500 clamp(19px,1.55vw,23px)/1.95 var(--heads);letter-spacing:.02em}
+.reading .tick{margin-top:6px}
+.reading #lines{padding-block:22px}
+.question{display:flex;align-items:baseline;gap:16px;margin:28px 0 22px;border-left:3px solid var(--accent);padding:16px 20px;background:var(--halo);font:600 18px/1.7 var(--heads)}
+.question .label{font:600 13px/1.5 var(--body);color:var(--accent);white-space:nowrap}
+.move{gap:16px}
+.move button{max-width:47%;padding:12px 0;text-align:left}
+.move button:last-child{text-align:right}
+.move button span{display:block;color:var(--dim);font-size:13px}
+.move button:hover b{color:var(--accent)}
+.note{border-top:1px solid var(--hair);padding-top:16px;line-height:1.9;margin-top:20px;font-size:13px;color:var(--dim)}
+#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#182228;color:white;border-radius:9px;padding:11px 18px;box-shadow:0 8px 36px #13243a25;z-index:20;pointer-events:none;max-width:95vw}
+#toast:empty{display:none}
+dialog{border:none;border-radius:12px;box-shadow:0 8px 30px #0002;padding:20px;width:min(95vw,540px);background:var(--paper)}
+dialog::backdrop{background:#1f2a307a}
+dialog textarea{width:100%;height:45vh;margin-block:18px;padding:14px;font:16px/1.75 var(--body);border:1px solid var(--hair)}
+@media(min-width:1550px){.copytext{font-size:18px}.scene,.sound{font-size:15px}}
+@media(max-width:1230px){
+.layout{grid-template-columns:238px minmax(0,1fr);gap:30px}.shell{padding-inline:3vw}
+.colheads,.shot{grid-template-columns:93px minmax(0,1.1fr) minmax(0,1fr) minmax(0,.65fr);gap:14px;padding-inline:11px}
+.tick span{font-size:12px}.copytext{font-size:16px}.hint{display:none}
+}
+@media(max-width:1050px){
+.layout{display:block}aside{display:none}.pick{display:flex;gap:12px;margin-bottom:20px}
+.pick select{min-width:0;flex:auto;font:500 15px var(--body);padding:11px 14px;background:var(--paper);border:1px solid #d1d0c8;border-radius:7px;color:var(--accent)}
+.pick button{padding:5px 8px}.shell{max-width:936px}.top{padding-block:16px}.core{padding-top:16px}.right .count{display:none}
+}
+@media(max-width:780px){
+.shell{padding-inline:18px}.brand{gap:10px}.brand b{font-size:22px}.sign{width:34px;height:34px}.sign svg{width:21px;height:21px}
+.stamp{width:96px;height:96px}.stamp span{font-size:9px}.stamp b{font-size:21px}.intro{min-height:99px;padding-right:104px}
+#theme{margin-right:-102px;margin-top:18px;font-size:16px}h1{font-size:30px;min-height:40px}
+.brief{padding:14px 15px;gap:6px 12px}.colheads{display:none}
+.shot,.reading .shot{grid-template-columns:1fr;gap:8px;padding:16px 13px}
+.tick,.reading .tick{flex-direction:row;align-items:center;gap:12px;margin:0}.tick span{font-size:13px}
+.copytext{font-size:17px}.reading .copytext{font-size:20px}.reading #lines{padding-block:2px}
+.scene,.sound{display:grid;grid-template-columns:45px 1fr;gap:6px}.scene:before,.sound:before{font-size:12px;line-height:2.1;color:var(--dim);white-space:nowrap}.scene:before{content:'画面'}.sound:before{content:'声音'}
+.controls,.group{gap:6px}.tabs button,.btn{padding:6px 10px;font-size:13px;gap:5px}.time{gap:9px;font-size:12px}
+.question{display:block;font-size:17px;padding:14px}.question .label{display:block;margin-bottom:5px}.move b{font-size:14px}
+}
+@media(max-width:570px){
+.shell{padding-inline:13px}.brand span{display:none}.print{padding:5px 9px;font-size:12px}.pick{gap:5px}.pick button{padding:5px 3px}.pick select{font-size:14px;padding:9px 8px;max-width:calc(100% - 65px)}
+.eyebrow{gap:9px}.eyebrow .small{display:none}.intro{padding-right:81px}.stamp{width:77px;height:77px}.stamp b{font-size:17px}.stamp span{font-size:8px;letter-spacing:0}.stamp{gap:0}
+h1{font-size:27px;letter-spacing:0}#theme{margin-right:-81px;font-size:15px;margin-top:11px}
+.brief{gap:6px 10px;padding:12px;font-size:14px;margin:14px 0 7px}.brief dt{font-size:12px}.brief dd{line-height:1.65}
+.dock{padding-block:8px 6px}.tabs button,.btn{padding:5px 9px}.time{margin-top:5px}.btn svg{width:14px;height:14px}
+.shot{padding:16px 10px}.tabs{padding:3px}.tabs button{min-height:32px}.inline{font-size:12px}
+}
+@media(max-width:420px){.tabs button,.btn{padding:4px 7px}.btn.copy svg{display:none}.group,.controls{gap:4px}.time{gap:5px}#elapsed{min-width:0}.time #counter{font-size:12px}}
+@media(max-width:365px){.btn .extra,.tabs .extra{display:none}.shot .copytext{font-size:16px}.time .scale{display:none}}
+@media print{
+@page{size:A4;margin:12mm}
+body{background:#fff;font-size:10pt;color:#111}
+.shell{max-width:none;padding:0}
+.top{padding-block:0 8px}.brand b{font-size:16pt}.brand .sign,.right,.dock,.pick,aside,.inline,.move,#toast,.stamp,dialog{display:none!important}
+.layout{display:block}.core{padding:10px 0 0}.intro{padding-right:0;min-height:0}.intro h1{font-size:18pt;margin:4px 0;min-height:0}
+.eyebrow .small{display:inline}.eyebrow,.eyebrow .mono,#theme{font-size:10pt;margin:0}
+.brief{font-size:9pt;gap:3px 10px;padding:8px 0;margin:6px 0;border-block:1px solid #ccc}
+.brief dt{font-size:9pt}.colheads,.shot{display:grid;grid-template-columns:66px 1.1fr 1fr .68fr;gap:10px;padding:8px 0;break-inside:avoid}
+.colheads{font-size:8pt}.shot[data-hot="1"]{box-shadow:none;background:none}
+.shot .tick{flex-direction:column;gap:2px;align-items:flex-start}.tick b{font-size:10pt}.tick span{font-size:7pt}.tick svg{display:none}
+.scene,.sound,.copytext{display:block;font:9pt/1.5 var(--body)}.copytext{font-size:10pt}.scene:before,.sound:before{display:none}
+.question{font-size:10pt;margin:12px 0;padding:5px 10px;break-inside:avoid}.question .label{display:inline;margin-right:12px}
+.note{font-size:8pt;margin-top:8px;padding:5px 0}
+.reading .shot{grid-template-columns:70px 1fr;padding:6px 0}.reading .copytext{font-size:12pt}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="press" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V9h20v8h-4M6 14h12v7H6zM18 11h1"/></symbol>
+<symbol id="duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="start" viewBox="0 0 24 24"><path d="M6 4 19 12 6 20Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M4 9a9 9 0 1 1-.2 6"/></symbol>
+</defs></svg>
+<div class="shell">
+<header class="top flex space">
+ <div class="brand flex"><div class="sign"><svg aria-hidden="true"><use href="#mail"/></svg></div><b>等消息的人</b><span>短片分镜手册</span></div>
+ <div class="right flex"><span class="count small" id="count"></span><button type="button" class="print flex" id="print"><svg aria-hidden="true"><use href="#press"/></svg>打印本篇</button></div>
+</header>
+<main class="layout">
+<aside>
+ <div class="flex space asidetitle"><b>故事目录</b><span id="nshow" class="small mono"></span></div>
+ <nav id="nav" aria-label="全部故事"></nav>
+</aside>
+<article class="core">
+ <div class="pick">
+  <button id="prevSm" aria-label="上一篇"><svg><use href="#back"/></svg></button>
+  <select id="picker" aria-label="按主题选择故事"></select>
+  <button id="nextSm" aria-label="下一篇"><svg><use href="#next"/></svg></button>
+ </div>
+ <section class="hero">
+  <div class="intro">
+   <div class="eyebrow flex"><span id="category"></span><span class="mono" id="index"></span><span class="small" id="shotcount"></span></div>
+   <h1 id="title"></h1>
+   <p id="theme"></p>
+  </div>
+  <div class="stamp">
+   <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57" stroke-dasharray="3.2 3.3"/><circle cx="60" cy="60" r="52"/><path d="M22 46h76M22 74h76"/></svg>
+   <span>预计时长</span><b id="duration" class="mono"></b><span>原创短片</span>
+  </div>
+ </section>
+ <dl class="brief">
+  <dt>投稿标题</dt><dd><span id="headline"></span><button class="inline" data-copy="headline" aria-label="复制投稿标题"><svg><use href="#duplicate"/></svg>复制</button></dd>
+  <dt>封面短句</dt><dd id="cover"></dd><dt>人物视角</dt><dd id="pov"></dd>
+  <dt>拍摄提示</dt><dd id="direction"></dd><dt>关键道具</dt><dd id="props"></dd><dt>导演提示</dt><dd id="director"></dd>
+ </dl>
+ <section id="reader" aria-label="剧本与分镜">
+  <div class="dock" id="dock">
+   <div class="controls flex space">
+    <div class="tabs flex" role="group" aria-label="阅读模式"><button id="split" aria-pressed="true">分镜<span class="extra">表</span></button><button id="whole" aria-pressed="false"><span class="extra">旁白</span>连读</button></div>
+    <div class="group flex">
+     <button class="copy btn" data-copy="vo"><svg aria-hidden="true"><use href="#duplicate"/></svg>复制旁白</button>
+     <button class="btn solid" id="play" title="按剧本时间切换分镜，仅计时，无音频"><svg aria-hidden="true"><use id="playicon" href="#start"/></svg><span id="playlabel">开始计时</span></button>
+    </div>
+   </div>
+   <div class="time flex">
+    <span id="counter"></span>
+    <span class="hint">分镜排练 · 无音频</span>
+    <div class="range"><div class="track"><div id="fill"></div><div class="markers" id="markers"></div></div><input type="range" id="slider" min="0" max="100" step="0.1" value="0" aria-label="排练进度"></div>
+    <span id="elapsed" class="mono"></span><button id="reset" aria-label="计时归零" title="计时归零"><svg aria-hidden="true"><use href="#again"/></svg></button>
+   </div>
+  </div>
+  <div class="colheads"><span>镜号与时间</span><span>旁白与对白</span><span>景别与动作</span><span>声音与剪辑</span></div>
+  <div id="lines"></div>
+ </section>
+ <div class="question"><div class="label">评论区提问</div><div><span id="question"></span><button class="inline" data-copy="question" aria-label="复制评论区提问"><svg><use href="#duplicate"/></svg>复制</button></div></div>
+ <div class="move flex space">
+  <button id="prev"><span>← 上一篇</span><b id="prevText"></b></button>
+  <button id="after"><span>下一篇 →</span><b id="afterText"></b></button>
+ </div>
+ <div class="note">原创虚构故事　·　16:9 横屏　·　半写实动漫插画<br>建议用略微提速的温和青年男声讲述。时长为估算，剪辑时以实际配音为准。<br>点镜号可定位，计时器仅供无声排练。切换到旁白连读后可单独打印口播稿。</div>
+</article>
+</main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="manual"><div class="flex space"><b>已选中文字，请手动复制</b><button class="btn" id="dismiss">关闭</button></div><textarea id="clipboard" readonly aria-label="待复制文字"></textarea></dialog>
+<noscript>请用支持 JavaScript 的浏览器打开本地文件。</noscript>
+<script>
+"use strict";
+const list = [{"id": "G01", "category": "考公", "title": "我爸只会问一道题", "headline": "考公进面后，我爸拿同一道题问了我三晚", "pov": "县城长大，第一次进面的儿子", "theme": "一次面试陪练，让我听懂了父亲当年在窗口问的那句话。", "direction": "餐桌两边固定机位，直到第七镜才坐到同一边。父亲说话很轻。", "question": "你在哪一刻发现，自己说话开始像背答案了？", "duration": 71, "shots": [{"start": 0, "end": 5, "vo": "我考公进了面，回家头一晚，就让我爸给问住了。", "frame": "俯拍，筷子推到桌边，手机秒表归零。", "sound": "一声轻响，掐掉电视声。"}, {"start": 5, "end": 15, "vo": "他戴上老花镜，照着纸念。一个老人在办事大厅等了很久，突然发火，你怎么办？", "frame": "中景，父亲把题纸拿远，越过镜框看我。", "sound": "筷子碰碗，题目慢读。"}, {"start": 15, "end": 22, "vo": "我说，第一，安抚情绪。第二，了解诉求。第三……他把手举起来了。", "frame": "正面近景，我伸出第三根手指，对面一只手举进画面。", "sound": "语速加快，举手时停。"}, {"start": 22, "end": 31, "vo": "他说，我就是那个老头。六点十分，回村的末班车，你说我还赶得上吗？", "frame": "切父亲特写，他把腕上的旧表转给我看。", "sound": "钟表滴答，问完留一拍。"}, {"start": 31, "end": 38, "vo": "我说爸，题里没说有车。他说，上回我去镇上办事，题里也没说。", "frame": "双人侧景，我翻纸找题干，他低头捻纸角。", "sound": "一句接一句，别加音乐。"}, {"start": 38, "end": 49, "vo": "我想起来了。那天他从镇上给我打了三遍电话。我正掐表做行测，回了句，爸，你在那儿等着呗。", "frame": "插叙，行测倒计时右上方浮出三次“爸”。拇指按掉来电。", "sound": "振动三次，第三次切断。"}, {"start": 49, "end": 60, "vo": "连着三个晚上，我爸只问这一题。第三晚，我搬着凳子绕过去，说，叔，您把手里这几张纸给我看看。", "frame": "跟拍凳子绕过桌角，父子第一次同框同向。", "sound": "椅脚摩擦声盖过开口前的吸气。"}, {"start": 60, "end": 71, "vo": "他真从兜里掏出一叠折了四折的单子。说，行。你帮爸看看，明天还得跑一趟吗？", "frame": "大特写，父亲摊开旧单子。我的手压住翘起的折角。", "sound": "纸声后静两秒，不揭晓成绩。"}], "cover": "还赶得上车吗", "props": "褪色的折叠单据、旧表、三只碗", "director": "父亲那句“你帮爸看看”要从模拟切回日常。两个人坐在一边以后，镜头也不再切回对面。"}, {"id": "G02", "category": "考公", "title": "车上那二十六分钟", "headline": "在职考公，我的自习室每天只开二十六分钟", "pov": "每天通勤靠公交的上班族", "theme": "下班太累的夜晚，我给自己定了一条可以提前交卷的规矩。", "direction": "让窗外地标代替日历。全程在车上，冬夏靠袖口和天色区分。", "question": "一天最累的时候，你还能给自己留多少分钟？", "duration": 72, "shots": [{"start": 0, "end": 5, "vo": "我的自习室，坐一次两块钱。晚了，还没座。", "frame": "近景，公交刷卡机亮绿灯，镜头抬向满车的人。", "sound": "刷卡声接车门合拢。"}, {"start": 5, "end": 15, "vo": "公司到出租屋，坐公交二十六分钟。我给自己定了规矩，桥上做言语，过桥看资料分析。", "frame": "窗边主观镜头，折过的行测卷刚好放在电脑包上。", "sound": "引擎声压低，过桥时两声接缝响。"}, {"start": 15, "end": 25, "vo": "刚开始挺顺。连着加了半个月班以后，我能把同一段材料读五遍，一个字都没进去。", "frame": "极近景，同一根手指五次滑回段首，袖口换成长袖。", "sound": "把半句读题声叠三次，渐虚。"}, {"start": 25, "end": 33, "vo": "有天晚上，我睁眼一看，车都开回总站了。嘴边还粘着半张答题纸。", "frame": "空车广角，顶灯全亮，我把脸上的小纸片揭下来。", "sound": "司机远声提醒，短暂停顿。"}, {"start": 33, "end": 41, "vo": "我最怕打开手机。群里有人晒今天学了八个小时。我今天，填了个姓名。", "frame": "手机近景，学习打卡图滑过，切回卷首歪掉的名字。", "sound": "单次提示音，留一点自嘲。"}, {"start": 41, "end": 49, "vo": "那晚我在公交卡背面贴了张纸。上面就一行字，困了可以交卷。", "frame": "俯拍，在便签写完最后两字，胶带抹平毛边。", "sound": "胶带拉开的脆响。"}, {"start": 49, "end": 58, "vo": "后来有的晚上做十道，有的晚上做两道。有的晚上，我刚刷完卡就交卷了。", "frame": "同机位三连切，十个圈、两个圈、帽檐盖住眼睛。", "sound": "第三次刷卡后只留呼吸。"}, {"start": 58, "end": 72, "vo": "笔试那天，我提前到了半小时。我在考点门口站了一会儿。那辆公交车从我面前开过去。我的自习室，开走了。", "frame": "远景，考点外车站。一辆公交车驶过，露出背着包的我。", "sound": "报站声远去，空站牌留两秒。"}], "cover": "到站就交卷", "props": "公交卡、电脑包、折过的试卷", "director": "取一个靠窗座位拍四次。服装从短袖到厚外套，刷卡声始终相同，表示生活一天天重复。"}, {"id": "G03", "category": "考公", "title": "我删掉了那个岗位", "headline": "考公报名最后一天，我删掉了离家最近的岗", "pov": "辞职回乡、准备报考的水利从业者", "theme": "家乡岗位和异地岗位之间，藏着一句一直不好意思说出口的话。", "direction": "先拍表格中两行距离，再让相同数字出现在真实路牌上。结尾留白。", "question": "如果只能选一个，你更想离家近，还是多一点选择？", "duration": 74, "shots": [{"start": 0, "end": 8, "vo": "离我家最近的那个岗，骑车十二分钟。报名那天，我把它从收藏夹里删了。", "frame": "屏幕特写，收藏栏里一颗星变空。", "sound": "鼠标轻响，切黑半秒。"}, {"start": 8, "end": 16, "vo": "我妈早把路线试过了。她骑得慢，说你年轻，赶上绿灯，十分钟就够了。", "frame": "跟拍母亲骑过菜场，等绿灯时按停手机计时。", "sound": "自行车铃，路口倒数声。"}, {"start": 16, "end": 24, "vo": "从外地辞职回来那天，我跟所有人都说，想离爸妈近点。这话是真的。", "frame": "楼道中景，行李箱还挂着车票，妈妈接过最轻的小袋。", "sound": "轮子磕门槛，声音落下。"}, {"start": 24, "end": 34, "vo": "可我在外头干了三年水利。职位表往下翻两行，隔壁市，刚好有个做河道管理的岗。", "frame": "屏幕匹配切到旧工牌、测量尺和沾泥的靴子。", "sound": "键盘声换成河水声。"}, {"start": 34, "end": 44, "vo": "我盯着那行字，脑子里冒出来的，居然是以前一大早跟师傅蹲在河边，看一根水尺。", "frame": "低机位，两双胶靴停在水边，倒影被涟漪打散。", "sound": "风声和一声远处的鸟叫。"}, {"start": 44, "end": 53, "vo": "我不敢说。家里连我上班带饭的保温桶都买好了。晚上，我把职位表拿给我妈看。", "frame": "俯拍，两页纸压着保温桶包装，手指来回点。", "sound": "厨房切菜声停下。"}, {"start": 53, "end": 62, "vo": "她问我，隔壁市那条河，是不是你每回坐高铁都要拍给我看的那条？", "frame": "母亲翻手机，相同的河在四个季节里掠过。", "sound": "照片轻划四次，问话自然。"}, {"start": 62, "end": 74, "vo": "我点了头。第二天，她把保温桶换成了两个小的。说，要是考上了，以后周日走，汤跟菜分开装。", "frame": "近景，两个小桶并排扣好。报名确认页虚化在背后。", "sound": "两声搭扣，最后一声收尾。"}], "cover": "骑车十二分钟", "props": "车把上的旧手机、胶靴、两个饭桶", "director": "报名页只留两个候选岗位，镜头始终不显示录取结果。最后打包饭菜是母亲在想象将来。"}, {"id": "G04", "category": "考公", "title": "群里那个好消息", "headline": "我进面那晚，最想撤回的是我妈发的那条消息", "pov": "第一次进面、面试后未被录取的儿子", "theme": "亲戚群里提前响起的恭喜，后来由谁来收场？", "direction": "竖屏消息只占横幅左侧，右侧留给人脸。群消息后期排字，用虚构昵称。", "question": "成绩出来前，你愿意让家里人知道自己考到了哪一步吗？", "duration": 68, "shots": [{"start": 0, "end": 6, "vo": "我妈上次在亲戚群里发这么多红包，还是我表姐结婚。", "frame": "左侧三个红包依次弹出，右侧我刚放下背包。", "sound": "三下提示音逐渐挤在一起。"}, {"start": 6, "end": 15, "vo": "那天我刚查到自己进了面。洗个澡出来，二舅已经问我，分到哪个单位了。", "frame": "浴室门开，头发滴水。手机上只放大二舅这句。", "sound": "水声断开，轻轻吸气。"}, {"start": 15, "end": 24, "vo": "我跟我妈说了三遍，还没考上。她说，知道，知道。我就是好久没这么高兴了。", "frame": "厨房双人景，她笑着把炸好的丸子夹给我。", "sound": "油锅滋啦，第二个“知道”放轻。"}, {"start": 24, "end": 34, "vo": "后来的事挺快的。候考，答题，等成绩。综合成绩出来，我离那个唯一的名额，差了一名。", "frame": "三次硬切，号码签、门把手、匿名成绩表第一和第二行。", "sound": "去掉人群声，只留纸响。"}, {"start": 34, "end": 43, "vo": "回家路上，我把解释的话写在备忘录里。改到第五遍，跟向全家作检讨似的。", "frame": "车窗倒影里，拇指选中大段文字，又退回开头。", "sound": "打字声变慢，车停。"}, {"start": 43, "end": 50, "vo": "到家门口，手机响了。亲戚群里多了条我妈发的语音，六秒钟。", "frame": "手握门把，点开语音条。下一镜切到门内。", "sound": "一声提示，留出语音空间。"}, {"start": 50, "end": 57, "vo": "她说，这回没考上。上回是我没说清。你们谁想问，打给我就行。", "frame": "固定机位拍母亲背影，她放下手机继续剥蒜。", "sound": "像平常发语音那样说，别哭。"}, {"start": 57, "end": 68, "vo": "我把备忘录里那一大段话删了。坐过去，拿了头蒜。我妈往我这儿，推了个小碗。", "frame": "俯拍，两双手剥蒜，小碗从右边慢慢滑到中间。", "sound": "删除键一响，蒜皮沙沙落下。"}], "cover": "谁想问，打给我", "props": "红包提示、六秒语音、一头蒜", "director": "群聊里不出现嘲讽。所有人都真心恭喜，越客气，主角越难解释。"}, {"id": "G05", "category": "考公", "title": "老板，今天单面", "headline": "考公第三年，我对打印店老板说，今天只印一页", "pov": "连续三年备考，终于等到拟录用公示的考生", "theme": "同一句“还印双面吗”，从省钱的习惯变成一次很小的庆祝。", "direction": "打印机出口固定构图，三年换三件衣服。公示和号码全部虚构。", "question": "哪家小店的老板见过你最拼命的那段日子？", "duration": 68, "shots": [{"start": 0, "end": 6, "vo": "我考公第三年，第一次跟打印店老板说，今天，只印一页。", "frame": "打印机出纸口特写，一只手提前等在那里。", "sound": "滚轴转动，出纸时切镜。"}, {"start": 6, "end": 16, "vo": "头一年，我抱着整套申论资料去复印。他问，双面吗？我说，单面吧，背后还能打草稿。", "frame": "中景，书包靠柜台。卷子打好，我把它对折塞进去。", "sound": "纸叠落台，声音清脆。"}, {"start": 16, "end": 24, "vo": "第二年，钱包薄了。我说双面，两页缩一面，字小点没事，我眼神好。", "frame": "越肩拍预览，两页缩进一页。接过纸，我又习惯性对折。", "sound": "鼠标双击，留一次清楚的折纸声。"}, {"start": 24, "end": 32, "vo": "第三年，我推门，他头也没抬。双面，缩印，左上角一颗钉。对吧？", "frame": "门口同机位，旧书包起球，老板抬手摸订书机。", "sound": "门铃接咔哒一声。"}, {"start": 32, "end": 40, "vo": "我那天突然有点丢人。你说，怎么连个不认识我的人，都知道我还在考。", "frame": "近景，手抠书包线头，镜头始终不抬过肩。", "sound": "环境声拉远，停一拍。"}, {"start": 40, "end": 51, "vo": "又过了几个月，笔试、面试都过了。拟录用名单公示那天，我把手机递给他。就这一页，单面，原大。", "frame": "俯拍，文档缩略图只有一页，手没再缩回去。", "sound": "门铃和第三年相同，接键盘声。"}, {"start": 51, "end": 58, "vo": "他看了眼抬头，问，哪个是你啊？我说，从上面数，第六个。", "frame": "镜头贴着指尖下移，停在第六行，其他信息虚焦。", "sound": "跟着手指数到六，机器停。"}, {"start": 58, "end": 68, "vo": "他拉开抽屉，递给我一个透明文件夹。说，今天这张，咱就别对折了。", "frame": "回到出纸口，整张纸滑进文件夹。我横着捧它出门。", "sound": "塑料轻响，门铃响完再切黑。"}], "cover": "这张别对折", "props": "三只不同新旧的书包、订书机、透明夹", "director": "每次出纸都从同一角度开镜。以前总能听见折纸声，最后一次让观众等不到它。"}, {"id": "K01", "category": "考研", "title": "去年的我留了个言", "headline": "二战考研，最懂我卡在哪一步的人，居然是去年的我", "pov": "在家二战，重新翻开数学错题本的男生", "theme": "两种颜色的笔迹在同一页纸上，隔了一年接着说话。", "direction": "俯拍为主，旧字用红笔，新字用蓝笔。关键批注单独做字卡。", "question": "如果能在去年的错题本上留一句话，你会写什么？", "duration": 64, "shots": [{"start": 0, "end": 5, "vo": "二战第一天，我跟去年的自己，吵了一架。", "frame": "近景，蓝笔想划掉红笔字，笔尖停在半空。", "sound": "笔尖蹭纸，开头说得像件趣事。"}, {"start": 5, "end": 14, "vo": "我把数学从头捡起来。翻到一道二重积分，旁边有行红字，写得特别嚣张。", "frame": "俯拍，扉页旧年份翻过去，镜头落在积分区域图。", "sound": "连续翻页后急停。"}, {"start": 14, "end": 22, "vo": "“这题再错，你就别考了。”我拿草稿纸挡住答案，做了二十分钟。嘿，真错了。", "frame": "草稿纸挪开，两张图上同一块阴影都画反了。", "sound": "计时器一响，干笑半声。"}, {"start": 22, "end": 30, "vo": "头一回考研出分，已经是四个月前的事了。我以为自己早就不难受了。", "frame": "侧面中景，我望着窗户，笔帽在指间反复扣合。", "sound": "扣笔声两次，房间安静下来。"}, {"start": 30, "end": 37, "vo": "我想把那一页撕了。手刚伸到背面，摸到一张折起来的便签。", "frame": "微距，纸页弯起，背面露出一角发黄的胶。", "sound": "纸纤维轻裂，马上停。"}, {"start": 37, "end": 45, "vo": "还是我的字。“要是明天还不会，就把图转过来看。今天太困了，我先睡了。”", "frame": "便签展开，红色小字越写越斜，最后一笔拖长。", "sound": "压低声线，如同困得睁不开眼。"}, {"start": 45, "end": 53, "vo": "我把本子转了九十度。那条一直画错的边界，一下就看明白了。", "frame": "垂直俯拍实物转动，蓝笔补上缺的一条线。", "sound": "纸擦桌面，接一条干净的笔声。"}, {"start": 53, "end": 64, "vo": "我拿起蓝笔，在那张便签底下回了一句。“会了。不好意思啊，明天来得有点晚。”", "frame": "蓝字逐字写出。合上本子前，把折角一点点抚平。", "sound": "“会了”后停一秒，尾句带笑。"}], "cover": "明天来晚了", "props": "红笔、蓝笔、黄便签、错题本", "director": "红字的笔迹先潦草后发软，蓝字一笔一画地回。最后两行字要能让手机观众看清。"}, {"id": "K02", "category": "考研", "title": "我不知道他的名字", "headline": "考研搭子陪了我一百多天，我们第一次说话是在考完以后", "pov": "习惯在校园图书馆靠窗复习的大四学生", "theme": "挡在两人中间的隔板，成了他们互相报到的地方。", "direction": "前六镜不露脸，用指节、保温杯和一排专业书建立人物关系。", "question": "你在自习室里，有没有一个从来没说过话的熟人？", "duration": 65, "shots": [{"start": 0, "end": 7, "vo": "有个人陪我考了半年研。直到考完那天，我才看清他长什么样。", "frame": "桌面平视，书和隔板挡住对面，只露一截袖口。", "sound": "一只保温杯拧开，另一只拧上。"}, {"start": 7, "end": 15, "vo": "图书馆那张长桌，中间有块隔板。每天早上八点，对面准时传来两声。", "frame": "近景，两枚指节在隔板另一面轻轻敲了两下。", "sound": "两声轻敲，实际留出节奏。"}, {"start": 15, "end": 25, "vo": "起初我以为他嫌我翻书响。两秒钟以后，我那支总爱滚到他那边的笔，从底下回来了。", "frame": "低角度，笔从隔板底下慢慢滚回来，停在掌心。", "sound": "笔杆滚动，碰到手指。"}, {"start": 25, "end": 33, "vo": "再后来，我犯困就敲两下，他也回两下。十二月，谁先走，谁就敲两下。", "frame": "三组同构图，短袖变毛衣，窗外绿叶变光秃的树。", "sound": "三组敲击，间隔渐短。"}, {"start": 33, "end": 40, "vo": "考前最后一周，有一天我背专业课，背着背着，趴在桌上哭了。", "frame": "书页占满画面，一滴水让“简答题”三个字晕开。", "sound": "吞咽声，远处翻书不断。"}, {"start": 40, "end": 48, "vo": "那回我没敲。隔板底下，慢慢推过来一包纸。过了一会儿，又是两声。", "frame": "固定镜头，纸巾越过隔板，手指很快缩回去。", "sound": "先听纸袋，再等两秒才敲。"}, {"start": 48, "end": 56, "vo": "考完我回去搬书。隔板那头也有人在收拾。我抬起手，轻轻敲了两下。", "frame": "两摞书同时降低，第一次看见对面一样重的黑眼圈。", "sound": "胶带封箱，敲击再次出现。"}, {"start": 56, "end": 65, "vo": "他抬头愣了半天，忽然笑了。“原来是你啊。你那支笔，今天带走啊。”", "frame": "两人一齐低头。镜头下移，笔正好又滚到他那边。", "sound": "话音未落，笔滚一圈，笑声收尾。"}], "cover": "隔板那边的两声", "props": "圆杆笔、带底缝的书桌隔板、纸巾", "director": "敲击固定为一轻一重。最后用真笔滚动的声音结尾，不额外接一句毕业感言。"}, {"id": "K03", "category": "考研", "title": "复试里那张废片", "headline": "考研复试，老师翻到最后一页，问我为什么留了张糊片", "pov": "想跨考摄影方向的工科生", "theme": "母亲把一张红衣照放在了最前面，我把她躲开镜头的照片留到了最后。", "direction": "灰色教室与夜班车间交替。照片可请演员摆拍，人物和厂名均虚构。", "question": "如果作品集里能留一张失败作品，你会选哪张？", "duration": 69, "shots": [{"start": 0, "end": 6, "vo": "老师翻到作品集最后一页，问我，这张怎么全是糊的？", "frame": "越肩看纸质作品集，末页只有一道蓝色人影。", "sound": "翻页声停，提问平常说。"}, {"start": 6, "end": 14, "vo": "我本科念机械，跨考摄影。这张是我回老家，给我妈拍的第一张下班照。", "frame": "教室窗框匹配切到工厂门框，母亲摘下袖套。", "sound": "日光灯声过渡到下班铃。"}, {"start": 14, "end": 22, "vo": "快门按下去的时候，她正好往旁边一躲。那一整晚，我都在怪相机不好。", "frame": "主观视角，人影退出取景框，我低头反复拨转盘。", "sound": "快门咔嚓，连续两下拨轮。"}, {"start": 22, "end": 29, "vo": "第二天我换了镜头。她还是躲。第三天，我干脆隔着马路拍。", "frame": "三个短切，近处、门卫室边、马路对面，母亲都侧身。", "sound": "车声隔开三个镜头。"}, {"start": 29, "end": 39, "vo": "她发现了，过来问我，你能不能等我换身干净衣服？我才知道，她一直都看得见我。", "frame": "中近景，母亲捏住沾了机油的袖口，手掌挡住镜头。", "sound": "镜头被遮住时收掉环境声。"}, {"start": 39, "end": 48, "vo": "后来约好星期天。她挑了件红外套，挑了条路，还指挥我往后退，别把她鞋给切了。", "frame": "晴天全身像，我照她的手势往后退，鞋尖终于入画。", "sound": "母亲喊“再退点”，脚步两声。"}, {"start": 48, "end": 58, "vo": "做作品集前，我又问了我妈。这两张，能都放进去吗？她说，行。红衣服那张，摆前面。", "frame": "俯拍，母亲伸手把红衣照移到前面，蓝色虚影放在最后。", "sound": "只听纸页轻响。"}, {"start": 58, "end": 69, "vo": "我说，老师，以前我拍我妈，只会喊，看这儿。现在我得先放下相机，问问她，想怎么拍。", "frame": "镜头降到母亲视线高度。她看向镜头外的我，点点头。", "sound": "最后一个字后，才按下快门。"}], "cover": "这张为什么糊了", "props": "蓝工装、红外套、两张照片", "director": "拍摄时两张照片都用演员摆拍。红衣照全身正面，蓝衣照只留一抹移动的侧影。"}, {"id": "K04", "category": "考研", "title": "我把地名念顺了", "headline": "考研调剂那晚，我第一次认真念了那座城市的名字", "pov": "一志愿复试失利，后来收到调剂待录取通知的考生", "theme": "收藏夹里两座城，装着对原计划的告别和对新生活的第一点好奇。", "direction": "用搜索框里词语的变化串联整片。校名和地点均用虚构信息。", "question": "你对现在这座城市的第一点好奇是什么？", "duration": 78, "shots": [{"start": 0, "end": 7, "vo": "收到调剂待录取通知的时候，我还念不顺那座城市的名字。", "frame": "屏幕近景，通知弹出，手指在地名下面划过两次。", "sound": "提示音后留一次欲言又止。"}, {"start": 7, "end": 15, "vo": "一志愿那座城，我熟得很。哪站换地铁，学校哪个门有夜市，我都记得。", "frame": "手机收藏夹，校门、夜市和地铁站密密麻麻连成一片。", "sound": "三次轻点，远处地铁声。"}, {"start": 15, "end": 26, "vo": "复试没过那天，我还收到一条推送。那家我收藏了一年的小店，提醒我，春天的限定菜单上新了。", "frame": "镜头推近一张小店照片，背景里的复试结果慢慢失焦。", "sound": "手机提示声与前面相同。"}, {"start": 26, "end": 37, "vo": "后来忙着看缺额、填志愿、准备另一场复试。我搜那座新城市，每次后面都跟着学校的名字。", "frame": "屏录式构图，几个搜索词重复，日历翻过数天。", "sound": "键盘声加速，再突然停下。"}, {"start": 37, "end": 47, "vo": "我认真看过那边的课，也和师姐聊过。可真等到能点接受的时候，心里还是空了一块。", "frame": "左右分屏，左侧写满课程笔记，右侧是迟迟没动的手。", "sound": "停音乐，留一口呼吸。"}, {"start": 47, "end": 57, "vo": "在通知写的期限内，我点了接受。然后把一志愿校门口那家小店，从收藏里翻了出来。", "frame": "手指确认后回到地图，停在旧收藏的星标上。", "sound": "轻点一次，别加庆祝音。"}, {"start": 57, "end": 64, "vo": "我没舍得删。给那个收藏夹改了个名字，叫“以后去玩”。", "frame": "特写，旧文件夹名退去，新名字一字一字打上去。", "sound": "退格三下，再敲回车。"}, {"start": 64, "end": 78, "vo": "睡前，我打开语音搜索，头一回把那座城的名字念顺了。后面没跟学校。我问，十月份去，穿多厚的外套？", "frame": "侧拍，床头屏幕渐暗。画面末端映出衣柜里的一件外套。", "sound": "被子窸窣，搜索声后留白。"}], "cover": "以后去玩", "props": "城市地图、收藏夹、衣柜", "director": "给旧城与新城使用不同的星标颜色。最后留下两座城，别让新图层覆盖旧图层。"}, {"id": "K05", "category": "考研", "title": "晚霞的背面", "headline": "考研结束，我关了十七个闹钟，又定了一个", "pov": "初试结束，准备回宿舍的大四学生", "theme": "背过千百遍的时间安排忽然空了，毕业也悄悄到了眼前。", "direction": "从极密的计时和碎切，过渡到一段谁也不催的校园长镜头。", "question": "走出最后一门考场，你做的第一件小事是什么？", "duration": 66, "shots": [{"start": 0, "end": 6, "vo": "考研最后一门结束，我在考场外，站着关了十七个闹钟。", "frame": "考点外近景，开关一颗颗变灰，最后一颗始终没动。", "sound": "远处人声，第一句平静。"}, {"start": 6, "end": 14, "vo": "这半年，七点背词，十二点听课。我连发个呆，都要给自己定个十分钟。", "frame": "快速下滑闹钟列表，停在“发呆结束”四个字。", "sound": "三段短促铃声，最后一下掐掉。"}, {"start": 14, "end": 24, "vo": "有次舍友喊我去操场看晚霞。我说，等我背完这页。真背完了，他发来一张黑乎乎的照片。", "frame": "背诵页一行行向下移，窗外由橘红变深蓝。", "sound": "操场哨声渐远，消息轻响。"}, {"start": 24, "end": 31, "vo": "他说，给你留的，晚霞的背面。那张图我笑了好久，一直没删。", "frame": "黑照片放大，角落只剩球场一盏亮着的灯。", "sound": "一句憋不住的笑。"}, {"start": 31, "end": 38, "vo": "刚要关最后一个，我突然想不起来，明天早上该干什么。", "frame": "回到开场角度，最后一颗开关变灰，手机放下。", "sound": "最后一下开关后安静一秒。"}, {"start": 38, "end": 46, "vo": "就在这时候，他打来电话。你还在门口吗？抬头，看马路对面。", "frame": "第一人称视角从屏幕抬起，对面有人把围巾举过头顶。", "sound": "来电音接一句有风的电话声。"}, {"start": 46, "end": 54, "vo": "这回他没问我考得怎么样。他抬手指了指西边，说，跑两步，正面还在。", "frame": "逆光中，两个人绕过校门，朝开阔的操场跑。", "sound": "脚步由远到近，音乐此处才进。"}, {"start": 54, "end": 66, "vo": "我没拍照。我们在那儿坐到天黑。快走的时候，我给明天定了个闹钟。下午五点，看晚霞。", "frame": "背影长镜头，天色暗下去，末尾叠一行新闹钟。", "sound": "风吹围巾，最后两秒无旁白。"}], "cover": "晚霞的背面", "props": "手机闹钟、围巾、操场灯", "director": "旧照片里的球场灯必须和结尾同一盏。夕阳渐暗的那几秒，让观众和两人一起看。"}, {"id": "B01", "category": "保研", "title": "差了零点零三分", "headline": "保研名单出来以后，我躲了最好的朋友三天", "pov": "推免综合成绩排在名额外第一位的学生", "theme": "最好的朋友拿到最后一个名额，真心的祝福和真切的嫉妒同时存在。", "direction": "两张相邻书桌在同一画面里，空位从左换到右。和解时别拥抱。", "question": "你有没有一次，真心替朋友高兴，又确实为自己难过？", "duration": 72, "shots": [{"start": 0, "end": 7, "vo": "我跟最好的朋友差了零点零三分。那三天，我连他的脚步声都躲。", "frame": "两双鞋隔着宿舍门，一双要进来，另一双没动。", "sound": "钥匙碰门锁，房里突然安静。"}, {"start": 7, "end": 15, "vo": "我们学院那年有六个推免名额。综合成绩公示，他第六，我第七。", "frame": "俯拍虚构公示表，第六名 91.36，第七名 91.33，其他行虚焦。", "sound": "周围人声压低，名次慢念。"}, {"start": 15, "end": 24, "vo": "我拿计算器算了四遍。最后一遍，连他那门选修课的分，我都盼着老师给多算了。", "frame": "手按清零键，铅笔停在朋友的那一行，没画下去。", "sound": "四次清零，最后一轮不配乐。"}, {"start": 24, "end": 32, "vo": "可那门课考试前，是我坐他旁边，拿一张草稿纸，给他讲到保安来关灯。", "frame": "暖黄插叙，两颗脑袋凑近一页纸，教室后排逐排熄灯。", "sound": "关灯声一排排逼近。"}, {"start": 32, "end": 43, "vo": "那几天他也在躲我。第三天，终于在楼梯口碰上了。他说，我这两天，连给我妈打电话都去楼下打。", "frame": "楼道中景，他坐在台阶上，手机还攥在手里。我停在下面。", "sound": "台阶回声，别把他读成道歉。"}, {"start": 43, "end": 50, "vo": "我说，我知道。你每次下楼，拖鞋啪嗒啪嗒的，整层楼都听得见。", "frame": "低机位拍松掉的拖鞋，前脚掌不安地抬起又放下。", "sound": "两声拖鞋响，留半拍轻笑。"}, {"start": 50, "end": 59, "vo": "我跟他说，我现在特别羡慕你。还有点嫉妒。你让我再难受两天，行不行？", "frame": "近景，终于抬头看他。镜头不切反应，等完整句话说完。", "sound": "“嫉妒”前换一次气。"}, {"start": 59, "end": 72, "vo": "他点点头，在台阶上往旁边挪了挪。我坐了下去。那天下午，我们俩谁也没把谁劝好。可我不用躲了。", "frame": "固定远景，两个人并排坐，自动感应灯慢慢熄灭。", "sound": "灯灭后两人一起跺脚，灯重新亮起。"}], "cover": "第六名和第七名", "props": "门锁、拖鞋、感应灯", "director": "别让朋友来安慰落选者。把两个男生的姿态都拍得局促，灯亮起来才看见他们坐近了。"}, {"id": "B02", "category": "保研", "title": "第十七遍自我介绍", "headline": "保研夏令营的自我介绍，我最喜欢没交上去的那一版", "pov": "第一次录英文申请视频的工科男生", "theme": "一段不合要求的花絮，留下四个人在宿舍里一起练习的那个晚上。", "direction": "横屏里套手机取景框，前半段越拍越窄，最后拉开让全宿舍入镜。", "question": "你的大学室友，帮你干过哪件又傻又认真的事？", "duration": 70, "shots": [{"start": 0, "end": 8, "vo": "录保研夏令营的自我介绍，我一共录了十八遍。第十七遍，我留到了毕业。", "frame": "文件列表中，光标越过最终版，双击第十七条。", "sound": "双击声，先漏出一小截笑声。"}, {"start": 8, "end": 18, "vo": "那所学校让交一分钟英文视频。我拿鞋盒垫手机，室友从上铺给我扯了条白床单。", "frame": "广角，夹子固定床单，手机在两只鞋盒上晃了晃。", "sound": "床架吱呀，夹子扣紧。"}, {"start": 18, "end": 27, "vo": "一号床刚洗完头，抱着吹风机出了门。二号床给我掐表。三号床蹲在下面举台灯。", "frame": "三个低机位短切，湿头发、秒表、举灯的胳膊。", "sound": "吹风机还没开就拔掉插头。"}, {"start": 27, "end": 36, "vo": "第六遍，忘词。第九遍，床单掉了。第十六遍，我连自己专业的英文都念不利索了。", "frame": "相同位置跳切三次，第三次衬衫领子已经歪了。", "sound": "每次失败接一声轻拍桌面。"}, {"start": 36, "end": 44, "vo": "第十七遍，我卡在最熟的那句。门外头有个人，把后半句给接上了。", "frame": "镜头对准门缝，门下露出一双宿舍凉拖。", "sound": "房内停顿，提示声从门外传来。"}, {"start": 44, "end": 51, "vo": "我一回头，举灯的、掐表的，全跟着往下背。背得比我还齐。", "frame": "镜头第一次拉出床单范围，两位室友笑着接词。", "sound": "几个人笑场，隐约有人催“快点，他还在外面呢”。"}, {"start": 51, "end": 59, "vo": "第十八遍，终于录好了。我去开门，才发现一号床的头发，早就自己干了。", "frame": "门口特写，室友晃晃没用上的吹风机，头发蓬起来。", "sound": "取景结束音。开门的瞬间，笑声落下。"}, {"start": 59, "end": 70, "vo": "毕业那天我们重看视频。才听到最后，门外还有一句特别小的声音。“别催他，我不冷。”", "frame": "毕业时四把椅子围着电脑。黑屏映出四个人的脸。", "sound": "笑声退远，最后一句靠近收音，静两秒。"}], "cover": "留下第十七遍", "props": "白床单、鞋盒、吹风机、台灯", "director": "拍第十七遍时让吹风机的线仍然绕着机身。重看时压低笑声，让门外那句第一次听清。"}, {"id": "B03", "category": "保研", "title": "最便宜的那班车", "headline": "保研跑了三座城，我一直没敢算这趟夏令营花了多少钱", "pov": "家里开小面馆，第一次独自赶夏令营的学生", "theme": "一张只记车票钱的表格，后来多了一列“我看见了什么”。", "direction": "把列车窗拍成不断移动的表格，车票只露票价，城市和学校不用真名。", "question": "第一次为自己花一笔舍不得的钱，是去做什么？", "duration": 79, "shots": [{"start": 0, "end": 9, "vo": "那年夏天，我去三个学校参加保研夏令营。最熟练的动作，是把车次按价格排序。", "frame": "手机俯拍，排序切到价格，最上方的车次变亮。", "sound": "轻点一下，接远处列车声。"}, {"start": 9, "end": 19, "vo": "我家开面馆。我有个坏习惯，看见一百八十块的票，就在心里换算，得卖十五碗牛肉面。", "frame": "车票金额切成面馆菜单十二元，父亲端起两碗面。", "sound": "后厨报单声，不放苦情音乐。"}, {"start": 19, "end": 28, "vo": "第一站，夜车硬座。早上五点多，我在车站洗手间，拿烘手机吹平了衬衫领子。", "frame": "镜中半身，领口被风吹得直抖，行李箱夹在腿中间。", "sound": "烘手机轰响，切进安静教室。"}, {"start": 28, "end": 37, "vo": "第二站，没拿到优秀营员。我蹲在候车厅里，盯着第三站那张还可以退的票。", "frame": "手指悬在退票键上，行李箱旁放着一瓶没拧开的水。", "sound": "广播模糊，人声渐远。"}, {"start": 37, "end": 47, "vo": "我爸这时候发来一张照片。店里换了新菜单，问我，红底跟白底，哪个字看得清？", "frame": "手机特写，白底和红底两版菜单左右滑动。", "sound": "两声消息轻响，父亲语气随意。"}, {"start": 47, "end": 56, "vo": "我选了白底，顺手回一句，爸，我这趟可能白跑了。他回我，那你看见啥了，给我讲讲。", "frame": "身边的旅客起身排队。我把手机举到嘴边。", "sound": "一声按住语音键的轻响。"}, {"start": 56, "end": 68, "vo": "我跟他讲实验室那副手套。手指一弯，屏幕上的小手也跟着弯。讲到第三条语音，广播里喊到我的车次了。", "frame": "插叙，戴传感器手套的手缓慢弯曲，屏幕里同步握拳。", "sound": "录音里混入检票提醒，停一拍。"}, {"start": 68, "end": 79, "vo": "我上了车。那晚，我在路费表最右边加了一列。第一行写的是，原来我喜欢做这个。", "frame": "手机表格向左滑，露出新列“我看见了什么”。车窗映出我。", "sound": "行车节奏渐稳，打字声收尾。"}], "cover": "十五碗牛肉面", "props": "菜单、车票、实验室手套", "director": "票价和面价放在两个相邻镜头里。结尾只改表头，保留原来的车费数字。"}, {"id": "B04", "category": "保研", "title": "我的部分", "headline": "保研面试，老师问我“哪部分是你做的”，我讲了一把空椅子", "pov": "在小组里一直负责记录的建筑系学生", "theme": "一次诚实的追问，让做基础工作的学生第一次讲清自己发现了什么。", "direction": "在教室平面图上叠加手绘线条，借四十七个蓝点讲明白研究过程。", "question": "小组作业里，你做过哪件很难写进简历的事？", "duration": 77, "shots": [{"start": 0, "end": 7, "vo": "保研面试，老师指着那张获奖证书问我，这个项目，哪部分是你做的？", "frame": "证书上有五个人的名字，铅笔掠过，停在我的名字上。", "sound": "一句问题直接开场，铅笔画圈。"}, {"start": 7, "end": 17, "vo": "那是我们做的老教学楼改造项目。别人建模、做效果图。我负责跑教室，量尺寸，记座位。", "frame": "电脑模型旋转一下，切到我蹲在桌脚边拉卷尺。", "sound": "卷尺弹回，撞上铁桌腿。"}, {"start": 17, "end": 27, "vo": "我说，老师，您翻到最后一页。对，就“现场记录”那一行。然后我跟他讲了一把空椅子的事。", "frame": "手有点抖，翻到最后一页。指尖停在最短的那行字上。", "sound": "纸页簌簌，开口稍显迟疑。"}, {"start": 27, "end": 37, "vo": "那间教室有四十八把椅子。我去跟了五次大课。有人宁可站在后面，也没人坐那一把。", "frame": "五张同角度平面图叠放，每张图同一格都空着。", "sound": "每叠一张响一下，最后一格停顿。"}, {"start": 37, "end": 47, "vo": "那把空椅子在第一排。开始我也以为，谁愿意坐第一排啊。后来我自己坐了十分钟。", "frame": "第一人称拉开那把椅子，坐下，讲台恰好在正前方。", "sound": "椅脚轻响，接一下风扇声。"}, {"start": 47, "end": 55, "vo": "只要投影幕一拉下来，吊在墙边上的音箱，刚好挡住最右边那列字。", "frame": "主观镜头，幕布下降，音箱遮住公式末尾。稍向左探头，字出现。", "sound": "幕布电机声，探头时停半拍。"}, {"start": 55, "end": 66, "vo": "我把这张照片发给组长。后来我们改方案，把音箱换了位置。我讲完才发现，手已经不抖了。", "frame": "前后两版剖面图叠化，切回面试桌，纸杯里的水面变平。", "sound": "语速逐渐放松，纸杯放下。"}, {"start": 66, "end": 77, "vo": "那天晚上，我找到那张从座位上拍的照片。把文件名从“杂图三”，改成了“我的部分”。", "frame": "电脑特写，选中文件名，敲入“我的部分”。停在缩略图上。", "sound": "键盘一字一响，末尾保存。"}], "cover": "我的部分", "props": "空椅子、投影幕、卷尺", "director": "先用平面图标出空位，再从座位拍一次遮挡。拍摄前先确认侧移后能看见幕布右边。"}, {"id": "B05", "category": "保研", "title": "九月，两本日历", "headline": "拿到优秀营员以后，我还是没能保研", "pov": "有优秀营员经历，最终未取得本校推免资格的大四学生", "theme": "从准备被学弟请教，到自己开口请教考研，身份转换只隔一张桌子。", "direction": "日历贯穿，七月用明亮蓝，九月保留白纸。最后一镜停在今天。", "question": "计划突然变了以后，哪件小事帮你重新开始？", "duration": 76, "shots": [{"start": 0, "end": 6, "vo": "九月，我把那张优秀营员证书，从卧室墙上摘了下来。", "frame": "近景，透明胶慢慢揭开，双手取下斜挂的相框。", "sound": "撕胶带的细响，别配哭声。"}, {"start": 6, "end": 15, "vo": "七月拿到它的时候，我和我爸把钉子都敲歪了。后来怕掉，又在四个角补了胶带。", "frame": "回忆，父子退后三步歪头看，画框依然是斜的。", "sound": "轻敲两下，父子笑一声。"}, {"start": 15, "end": 24, "vo": "那所学校的邮件里写着，前提是取得本校推免资格。我当时读过，也知道。", "frame": "邮件关键条件单独排字，光标缓缓划过，没有学校标志。", "sound": "收掉笑声，完整读完条件。"}, {"start": 24, "end": 35, "vo": "可真等到我们院的推免名单贴出来，我从第一行看到最后一行。没有我。我又从头看了一遍。", "frame": "背后拍我跟着名单低头，走开两步，折回来。", "sound": "走廊脚步重复一次。"}, {"start": 35, "end": 44, "vo": "最难回的是学弟的消息。七月我答应过他，等忙完了，把保研的经验讲给他听。", "frame": "聊天窗里“学长，你哪天方便？”下面空了很久。", "sound": "一次很轻的振动。"}, {"start": 44, "end": 54, "vo": "我把准备好的材料发给他。又补了一句，夏令营的事可以问我，后面的事，我也没走到。", "frame": "桌面文件拖进对话框，发送后合上电脑，屏幕映出人脸。", "sound": "发送声，不用配对方回复。"}, {"start": 54, "end": 64, "vo": "晚上，我去找那个暑假一直在准备考研的室友。手里拿了本新日历，开口还挺难的。", "frame": "走到另一张书桌旁，室友摘下一只耳机，拉开空椅子。", "sound": "椅脚挪开，等一次呼吸。"}, {"start": 64, "end": 76, "vo": "我说，你能不能教教我，第一天该干什么？他把日历翻到今天，说，先别补前面那两个月。", "frame": "两本日历并排，他用笔圈住同一个日期。左边翻过的页数不同。", "sound": "圈完日期，留两秒灯下的翻书声。"}], "cover": "先翻到今天", "props": "相框、四角胶带、两本日历", "director": "日历用同一年、不同翻页进度的两本。两人最后都停在九月同一天，过去的空白如实保留。"}];
+const $ = id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const fmt=n=>pad(Math.floor(n/60))+':'+pad(Math.floor(n%60));
+const el=(tag,cls,text)=>{
+ const node=document.createElement(tag);
+ if(cls)node.className=cls;
+ if(text!=null)node.textContent=text;
+ return node;
+};
+const say=(id,text)=>{if($(id).textContent!==String(text))$(id).textContent=text;};
+const icons=ref=>'<svg aria-hidden="true"><use href="#'+ref+'"/></svg>';
+const tones={'考公':'#29538a','考研':'#176356','保研':'#99442b'};
+let cur=-1, reading=false, playing=false, pos=0, baseline=0, frameId=0, active=-1, notice;
+const rows=[], anchors=[];
+function flash(message){
+ clearTimeout(notice);say('toast',message);
+ notice=setTimeout(()=>say('toast',''),2000);
+}
+function build(){
+ say('count',list.length+' 个故事　/　'+list.reduce((sum,story)=>sum+story.shots.length,0)+' 镜');
+ for(const cat of new Set(list.map(x=>x.category))){
+  const pick=el('optgroup');pick.label=cat;
+  const group=el('section');const head=el('div','cat flex',cat);
+  head.style.setProperty('--tone',tones[cat]||'#333');
+  head.append(el('span','',list.filter(st=>st.category===cat).length+' 篇'));group.append(head);
+  list.forEach((st,k)=>{
+   if(st.category!==cat)return;
+   const item=el('a');item.href='#'+st.id;
+   item.append(el('span','mono',pad(k+1)),el('span','',st.title));
+   anchors[k]=item;
+   item.onclick=event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();jump(k);};
+   group.append(item);
+   const option=el('option','',cat+' '+pad(k+1)+'　'+st.title);option.value=String(k);pick.append(option);
+  });
+  $('picker').append(pick);$('nav').append(group);
+ }
+}
+function updateButton(){
+ const ended=pos>=list[cur].duration;
+ const text=playing?'暂停计时':ended?'重新计时':pos>0?'继续计时':'开始计时';
+ say('playlabel',text);$('playicon').setAttribute('href',playing?'#pause':'#start');
+}
+function alignRow(idx,force=false){
+ const box=rows[idx].getBoundingClientRect();
+ const cap=$('dock').offsetHeight+12;
+ const bottom=window.innerHeight-26;
+ const out=box.top<cap||box.bottom>bottom;
+ if(force||out){
+  const gap=Math.min(95,Math.max(0,(bottom-cap-box.height)/4));
+  window.scrollBy(0,Math.floor(box.top-cap-gap));
+ }
+}
+function track(follow=false){
+ const s=list[cur],d=s.duration;
+ const i=s.shots.reduce((a,b,k)=>pos>=b.start?k:a,0);
+ $('slider').value=String(pos);
+ $('slider').setAttribute('aria-valuetext',fmt(pos)+'，第'+(i+1)+'镜');
+ $('fill').style.width=(100*pos/d)+'%';
+ say('elapsed',fmt(pos)+' / '+fmt(d));say('counter',pos>=d?'已结束':'第 '+pad(i+1)+' 镜');
+ if(active!==i){
+  if(rows[active])rows[active].dataset.hot='0';
+  active=i;rows[active].dataset.hot=(playing||pos>0)?'1':'0';
+  if(follow)alignRow(active);
+ }
+ const hot=(playing||pos>0)?'1':'0';if(rows[active].dataset.hot!==hot)rows[active].dataset.hot=hot;
+}
+function stop(){
+ playing=false;cancelAnimationFrame(frameId);frameId=0;
+ if(cur>=0)updateButton();
+}
+function tick(){
+ if(!playing)return;
+ pos=Math.min(list[cur].duration,(performance.now()-baseline)/1000);
+ track(true);
+ if(pos>=list[cur].duration){stop();flash('本篇计时结束');return;}
+ frameId=requestAnimationFrame(tick);
+}
+function play(){
+ if(playing){stop();return;}
+ if(pos>=list[cur].duration)pos=0;
+ baseline=performance.now()-1000*pos;
+ playing=true;track();updateButton();alignRow(active);
+ frameId=requestAnimationFrame(tick);
+}
+function seek(to,align=false){
+ pos=Math.min(list[cur].duration,Math.max(0,Number(to)||0));
+ if(playing)baseline=performance.now()-pos*1000;
+ if(pos>=list[cur].duration)stop();track();
+ if(align)alignRow(active,true);
+ updateButton();
+}
+function mode(toReading){
+ reading=toReading;
+ $('reader').classList.toggle('reading',reading);
+ $('whole').setAttribute('aria-pressed',String(reading));
+ $('split').setAttribute('aria-pressed',String(!reading));
+ if(playing||pos>0)alignRow(active);
+}
+function render(k){
+ if(!list[k])return;
+ stop();cur=k;pos=0;active=-1;
+ const st=list[cur];
+ document.body.dataset.cat=st.category;
+ document.title=st.title+' · '+st.category+' · 等消息的人';
+ $('picker').value=String(k);
+ anchors.forEach((a,i)=>{
+  if(i===cur)a.setAttribute('aria-current','page');
+  else a.removeAttribute('aria-current');
+ });
+ say('nshow',pad(k+1)+' / '+pad(list.length));
+ say('category',st.category);say('index',pad(k+1)+' / '+pad(list.length));
+ say('shotcount',st.shots.length+' 镜 · 约 '+st.duration+' 秒');say('duration',fmt(st.duration));
+ for(const id of ['title','theme','headline','pov','direction','question','cover','props','director'])say(id,st[id]||'');
+ $('prevSm').disabled=$('prev').disabled=k===0;
+ $('nextSm').disabled=$('after').disabled=k===list.length-1;
+ say('prevText',list[k-1]?.title||'已是第一篇');say('afterText',list[k+1]?.title||'已是最后一篇');
+ $('lines').replaceChildren();$('markers').replaceChildren();
+ rows.length=0;
+ st.shots.forEach((shot,j)=>{
+  const row=el('div','shot'),time=el('button','tick');
+  const b=el('b');b.innerHTML=icons('start')+pad(j+1);
+  time.append(b,el('span','mono',fmt(shot.start)+'–'+fmt(shot.end)));
+  time.setAttribute('aria-label','定位到第 '+(j+1)+' 镜，'+fmt(shot.start));
+  time.title='定位到第 '+(j+1)+' 镜';
+  time.onclick=()=>{seek(shot.start,true);row.dataset.hot='1';};
+  row.append(time,el('p','copytext',shot.vo),el('p','scene',shot.frame),el('p','sound',shot.sound));
+  rows.push(row);$('lines').append(row);
+  if(j>0){
+   const mark=el('i');mark.style.left=(shot.start/st.duration*100)+'%';$('markers').append(mark);
+  }
+ });
+ $('slider').max=String(st.duration);updateButton();track();
+ window.scrollTo(0,0);
+ const currEl=anchors[k],side=document.querySelector('aside');
+ if(side.offsetHeight&&currEl){
+  const t=currEl.getBoundingClientRect(),area=side.getBoundingClientRect();
+  if(t.top<area.top+10||t.bottom>area.bottom-10)side.scrollTop+=t.top-area.top-side.clientHeight/3;
+ }
+}
+function readHash(){
+ const key=location.hash.slice(1);
+ const k=list.findIndex(item=>item.id===key);render(k<0?0:k);
+}
+function jump(k){
+ if(!list[k])return;
+ if(location.hash==='#'+list[k].id){render(k);return;}
+ location.hash=list[k].id;
+}
+async function copyField(key){
+ const st=list[cur];
+ const content=key==='vo'?st.shots.map(shot=>shot.vo).join('\n'):st[key];
+ try{
+  if(!navigator.clipboard?.writeText)throw new Error();
+  await navigator.clipboard.writeText(content);
+ }catch(ignore){
+  const tmp=el('textarea');tmp.value=content;tmp.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+  const focus=document.activeElement;document.body.append(tmp);
+  tmp.focus({preventScroll:true});tmp.select();tmp.setSelectionRange(0,content.length);let ok=false;
+  try{ok=document.execCommand('copy')}catch(e){}
+  tmp.remove();focus?.focus({preventScroll:true});
+  if(!ok){
+   stop();$('clipboard').value=content;$('manual').showModal();$('clipboard').focus();$('clipboard').select();return;
+  }
+ }
+ flash('已复制'+({vo:'本篇旁白',headline:'投稿标题',question:'评论区提问'})[key]);
+}
+$('picker').onchange=()=>jump(Number($('picker').value));
+$('prev').onclick=$('prevSm').onclick=()=>jump(cur-1);
+$('after').onclick=$('nextSm').onclick=()=>jump(cur+1);
+$('play').onclick=play;$('reset').onclick=()=>{stop();seek(0,true);};
+$('slider').oninput=()=>seek($('slider').value);
+$('slider').onchange=()=>alignRow(active,true);
+$('print').onclick=()=>{stop();window.print();};
+$('dismiss').onclick=()=>$('manual').close();
+$('split').onclick=()=>mode(false);$('whole').onclick=()=>mode(true);
+document.querySelectorAll('[data-copy]').forEach(btn=>btn.onclick=()=>copyField(btn.dataset.copy));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()});
+window.addEventListener('hashchange',readHash);
+window.addEventListener('beforeprint',stop);
+build();readHash();
+</script>
+</body>
+</html>
